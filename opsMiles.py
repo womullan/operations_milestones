@@ -153,7 +153,7 @@ def pop(outfile):
         isd = get_last_comment(jira, i.key).strip()
         tmp: io.StringIO = io.StringIO()
         labels = i.fields.labels
-        print(f'{key},"{summary}",{assignee},{due},"{components}","{status}", "{isd}", "{labels}"', file=tmp)
+        print(f'{key},"{summary}","{assignee}","{due}","{components}","{status}", "{isd}", "{labels}"', file=tmp)
         keylink = f"`{key} <https://ls.st/{key}>`_ "
         # isd out of this fow now
         row = [keylink, summary, assignee, due, components, status, labels]
@@ -190,7 +190,7 @@ def jor(outfile):
         reposnse = i.fields.customfield_10147
         isd = get_last_comment(jira, i.key).strip()
         tmp: io.StringIO = io.StringIO()
-        print(f'{key},{recnum},"{summary}",{repdate},{due},"{status}",{asignee},"{description}",'
+        print(f'{key},{recnum},"{summary}",{repdate},{due},"{status}","{asignee}","{description}",'
               f'"{reposnse}","{isd}"', file=tmp)
         keylink = f"`{key} <https://ls.st/{key}>`_"
         row = [keylink, recnum, summary, repdate, due, status, asignee, description, reposnse, isd]
@@ -207,7 +207,7 @@ def dump(outfile, args):
 
 
 if __name__ == '__main__':
-    pred = """and (component = "Data Management" or component = 
+    pred = """and (component = "Data Management" or component =
            "System Performance")"""
     OUTPUT_MODES = ["txt", "tex"]
     description = __doc__
@@ -232,7 +232,7 @@ if __name__ == '__main__':
                                 verbose' displays all the information...""")
     parser.add_argument('-p', '--passwd', help="""Jira Password for user.""")
     parser.add_argument('-q', '--query', default=pred,
-                        help=""" Partial predicate for milestones like 
+                        help=""" Partial predicate for milestones like
                         'component = Data Management' """)
     parser.add_argument('-r', '--report', action='store_true',
                         help="""Just report dont update anything.""")
